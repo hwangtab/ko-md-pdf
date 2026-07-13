@@ -1,0 +1,314 @@
+/* B안 비즈니스 톤 — 그로테스크 / 검정 헤더 / 무채색 + 스틸 네이비 액센트
+   제안서·보고서·사업계획서용 기본 프리셋.
+   표지 라벨을 바꾸려면 아래 `h1:first-of-type::before`의 content 값을 수정. */
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+/* ==========================
+   페이지 & 기본
+========================== */
+@page {
+  size: A4;
+  margin: 22mm 24mm 22mm 24mm;
+  @bottom-center {
+    content: counter(page);
+    font-family: 'Pretendard Variable', sans-serif;
+    font-size: 9pt;
+    color: #8a8a8a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+:root {
+  --ink: #16181d;
+  --ink-soft: #33373f;
+  --ink-muted: #6b7078;
+  --paper: #ffffff;
+  --panel: #f4f5f7;
+  --rule: #d6d9de;
+  --rule-soft: #e8eaee;
+  --accent: #1f3a5f;      /* 스틸 네이비 */
+  --accent-soft: #3d5a80;
+  --accent-bg: #eef1f5;
+  --highlight: #1f3a5f;
+  --danger: #8b3a3a;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif;
+  font-size: 10pt;
+  line-height: 1.62;
+  color: var(--ink);
+  background: var(--paper);
+  letter-spacing: -0.01em;
+}
+
+header#title-block-header { display: none; }
+
+/* ==========================
+   표지 페이지
+========================== */
+h1:first-of-type {
+  page-break-before: avoid;
+  break-after: avoid;
+  page-break-after: avoid;
+  font-family: 'Pretendard Variable', sans-serif;
+  font-size: 40pt;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  margin: 58mm 0 12mm 0;
+  padding: 0;
+  border: none;
+  color: var(--ink);
+  position: relative;
+}
+
+h1:first-of-type::before {
+  content: 'PROPOSAL';   /* 표지 상단 라벨 — 필요 시 문서 유형에 맞게 변경 */
+  display: block;
+  font-family: 'Pretendard Variable', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: var(--accent);
+  margin-bottom: 16mm;
+  text-transform: uppercase;
+}
+
+h1:first-of-type::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: var(--ink);
+  margin-top: 13mm;
+}
+
+body > blockquote:first-of-type {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--rule);
+  padding: 5mm 0 0 0;
+  margin: 0;
+  font-family: 'Pretendard Variable', sans-serif;
+  font-size: 9.5pt;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--ink-muted);
+  line-height: 1.75;
+}
+
+body > hr:first-of-type { display: none; }
+
+/* ==========================
+   헤딩 — 비즈니스 톤 (검정 위주, 그로테스크)
+========================== */
+h1 {
+  font-family: 'Pretendard Variable', sans-serif;
+  font-size: 24pt;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 16mm 0 7mm;
+  padding-bottom: 3.5mm;
+  border-bottom: 3px solid var(--ink);
+  page-break-before: always;
+  page-break-after: avoid;
+  color: var(--ink);
+}
+
+h2 {
+  font-family: 'Pretendard Variable', sans-serif;
+  font-size: 18pt;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin: 0 0 7mm;
+  padding: 0 0 3.5mm 0;
+  border-bottom: 2.5px solid var(--ink);
+  page-break-before: always;
+  break-before: page;
+  page-break-after: avoid;
+  break-after: avoid;
+  color: var(--ink);
+}
+
+h3 {
+  font-size: 12.5pt;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 9mm 0 3mm;
+  page-break-after: avoid;
+  color: var(--accent);
+  position: relative;
+  padding-left: 4.5mm;
+}
+
+h3::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 2.2mm;
+  height: 1.05em;
+  background: var(--accent);
+}
+
+h4 {
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 6mm 0 2mm;
+  page-break-after: avoid;
+  color: var(--ink);
+}
+
+h1:not(:first-of-type)::before,
+h1:not(:first-of-type)::after { display: none; }
+
+/* ==========================
+   본문
+========================== */
+p {
+  margin: 0 0 4mm;
+  text-align: left;
+  hyphens: auto;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+strong, b { font-weight: 700; color: var(--ink); }
+em, i { font-style: italic; color: var(--ink-soft); }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-soft);
+}
+
+/* ==========================
+   인용구 — 절제된 패널
+========================== */
+blockquote {
+  margin: 5mm 0;
+  padding: 6mm 8mm;
+  border-left: 3px solid var(--accent);
+  background: var(--panel);
+  font-family: 'Pretendard Variable', sans-serif;
+  font-size: 9.5pt;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  page-break-inside: avoid;
+}
+blockquote p { margin: 0; }
+blockquote p + p { margin-top: 3mm; }
+
+/* ==========================
+   리스트
+========================== */
+ul, ol { margin: 3mm 0 5mm; padding-left: 6mm; }
+li { margin: 1.5mm 0; line-height: 1.58; word-break: keep-all; }
+ul li::marker { color: var(--accent); font-weight: 700; }
+ol li::marker { color: var(--accent); font-weight: 700; }
+
+/* ==========================
+   표 — 비즈니스 톤
+========================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 5mm 0 7mm;
+  font-size: 9.5pt;
+  page-break-inside: auto;
+  background: white;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+thead { background: var(--ink); color: white; display: table-header-group; }
+
+thead th {
+  padding: 4.5mm 5mm;
+  text-align: left;
+  font-weight: 700;
+  font-size: 9pt;
+  letter-spacing: 0.01em;
+  border: none;
+}
+
+tbody td {
+  padding: 3.8mm 5mm;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: top;
+  word-break: keep-all;
+}
+
+tbody tr { break-inside: avoid; page-break-inside: avoid; }
+tbody tr:nth-child(even) { background: var(--panel); }
+
+/* 합계/강조 행 */
+tbody tr:last-child {
+  background: var(--accent-bg);
+  font-weight: 700;
+  border-top: 2px solid var(--accent);
+}
+
+td:has(strong) { font-weight: 600; }
+td strong { font-variant-numeric: tabular-nums; }
+
+/* ==========================
+   코드
+========================== */
+pre {
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  padding: 6mm 8mm;
+  font-family: 'Menlo', 'Monaco', monospace;
+  font-size: 9pt;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  margin: 5mm 0;
+  page-break-inside: avoid;
+  color: var(--ink);
+}
+code {
+  font-family: 'Menlo', 'Monaco', monospace;
+  font-size: 0.92em;
+  padding: 1mm 2mm;
+  background: var(--panel);
+  border-radius: 1.5px;
+}
+pre code { padding: 0; background: transparent; }
+
+/* ==========================
+   수평선 숨김
+========================== */
+hr { display: none; }
+
+/* ==========================
+   페이지 분리 제어
+========================== */
+p, li { orphans: 3; widows: 3; }
+h2, h3, h4 { break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+h1 { break-inside: avoid; }
+table { break-inside: auto; page-break-inside: auto; }
+thead { display: table-header-group; }
+tbody tr { break-inside: avoid; page-break-inside: avoid; break-after: auto; }
+h2 + table, h3 + table, h4 + table { break-before: avoid; page-break-before: avoid; }
+blockquote, pre { break-inside: avoid; page-break-inside: avoid; }
+ul, ol { break-inside: auto; page-break-inside: auto; }
+li { break-inside: avoid; page-break-inside: avoid; }
+img { max-width: 100%; break-inside: avoid; }
+
+small, .small { font-size: 8.5pt; color: var(--ink-muted); }
